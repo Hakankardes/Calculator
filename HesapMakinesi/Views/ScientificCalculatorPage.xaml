@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HesapMakinesi.Views.ScientificCalculatorPage"
+             Title="Bilimsel">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="ButtonStyle" TargetType="Button">
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="CornerRadius" Value="5"/>
+                <Setter Property="BorderWidth" Value="0"/>
+                <Setter Property="TextColor" Value="White"/>
+            </Style>
+
+            <Style x:Key="NumberButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+                <Setter Property="BackgroundColor" Value="#3c3c3c"/>
+            </Style>
+
+            <Style x:Key="OperatorButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+                <Setter Property="BackgroundColor" Value="#333333"/>
+            </Style>
+
+            <Style x:Key="EqualsButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+                <Setter Property="BackgroundColor" Value="#4da6ff"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="2*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*"
+          Padding="10" ColumnSpacing="5" RowSpacing="5" 
+          BackgroundColor="#202020">
+
+        <Label x:Name="result" Text="0" FontSize="56" FontAttributes="Bold" TextColor="White"
+               Grid.Row="0" Grid.ColumnSpan="5" VerticalOptions="End" HorizontalTextAlignment="End" Margin="0,0,10,10"/>
+
+        <Button Text="x²" Grid.Row="1" Grid.Column="0" Clicked="UnaryOperation" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="√x" Grid.Row="2" Grid.Column="0" Clicked="UnaryOperation" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="xʸ" Grid.Row="3" Grid.Column="0" Clicked="Operator" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="log" Grid.Row="4" Grid.Column="0" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="ln" Grid.Row="5" Grid.Column="0" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="|x|" Grid.Row="6" Grid.Column="0" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="n!" Grid.Row="7" Grid.Column="0" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+
+        <Button Text="sin" Grid.Row="1" Grid.Column="1" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="cos" Grid.Row="1" Grid.Column="2" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="tan" Grid.Row="1" Grid.Column="3" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="C" Grid.Row="1" Grid.Column="4" Clicked="Clear" Style="{StaticResource OperatorButtonStyle}"/>
+
+        <Button Text="sec" Grid.Row="2" Grid.Column="1" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="csc" Grid.Row="2" Grid.Column="2" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="cot" Grid.Row="2" Grid.Column="3" Clicked="ScientificFunction" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="⌫" Grid.Row="2" Grid.Column="4" Clicked="Backspace" Style="{StaticResource OperatorButtonStyle}"/>
+
+        <Button Text="π" Grid.Row="3" Grid.Column="1" Clicked="Pi" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="e" Grid.Row="3" Grid.Column="2" Clicked="E" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="mod" Grid.Row="3" Grid.Column="3" Clicked="Operator" Style="{StaticResource OperatorButtonStyle}"/>
+        <Button Text="÷" Grid.Row="3" Grid.Column="4" Clicked="Operator" Style="{StaticResource OperatorButtonStyle}"/>
+
+        <Button Text="7" Grid.Row="4" Grid.Column="1" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="8" Grid.Row="4" Grid.Column="2" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="9" Grid.Row="4" Grid.Column="3" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="×" Grid.Row="4" Grid.Column="4" Clicked="Operator" Style="{StaticResource OperatorButtonStyle}"/>
+
+        <Button Text="4" Grid.Row="5" Grid.Column="1" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="5" Grid.Row="5" Grid.Column="2" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="6" Grid.Row="5" Grid.Column="3" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="-" Grid.Row="5" Grid.Column="4" Clicked="Operator" Style="{StaticResource OperatorButtonStyle}"/>
+
+        <Button Text="1" Grid.Row="6" Grid.Column="1" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="2" Grid.Row="6" Grid.Column="2" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="3" Grid.Row="6" Grid.Column="3" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="+" Grid.Row="6" Grid.Column="4" Clicked="Operator" Style="{StaticResource OperatorButtonStyle}"/>
+
+        <Button Text="+/-" Grid.Row="7" Grid.Column="1" Clicked="Sign" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="0" Grid.Row="7" Grid.Column="2" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="." Grid.Row="7" Grid.Column="3" Clicked="Number" Style="{StaticResource NumberButtonStyle}"/>
+        <Button Text="=" Grid.Row="7" Grid.Column="4" Clicked="Equals" Style="{StaticResource EqualsButtonStyle}"/>
+    </Grid>
+</ContentPage>
